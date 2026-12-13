@@ -1,9 +1,12 @@
 import { prisma } from "@/lib/prisma";
 
-// A student counts as "active" if they did any of these — there's no
-// page-view/session log in this app, so utilization is measured by real
-// learning actions rather than mere visits. Reused (as a CTE) by every
-// query below that needs distinct active students in a time window.
+// A student counts as "active" if they did ANY of these — a learning action
+// (quiz, lecture, doubt class, answer copy, class request) OR simply opening
+// the portal while logged in. The last row folds in SiteVisit, which records a
+// site open per logged-in visitor per day (keyed "u:<userId>"), so logging in,
+// browsing, scrolling or downloading notes all count, not just a played
+// lecture. Reused (as a CTE) by every query below that needs distinct active
+// students in a time window.
 export const ACTIVITY_CTE = `
   WITH activity AS (
     SELECT "studentId" AS "userId", "startedAt" AS ts FROM "QuizAttempt"
@@ -11,6 +14,8 @@ export const ACTIVITY_CTE = `
     UNION ALL SELECT "studentId", "createdAt" FROM "DoubtBooking"
     UNION ALL SELECT "studentId", "submittedAt" FROM "AnswerCopy"
     UNION ALL SELECT "studentId", "createdAt" FROM "ClassRequest"
+    UNION ALL SELECT substring("visitorKey" from 3) AS "userId", "updatedAt" AS ts
+      FROM "SiteVisit" WHERE "role" = 'STUDENT' AND "visitorKey" LIKE 'u:%'
   )
 `;
 
