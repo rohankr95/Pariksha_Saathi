@@ -1,8 +1,9 @@
-import { FileText, Download } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatFileSize } from "@/lib/format";
 import { getT } from "@/lib/i18n/server";
+import { NoteDownloadButton } from "@/components/notes/note-download-button";
 
 type NoteCardData = {
   id: string;
@@ -22,7 +23,7 @@ const LANGUAGE_KEY: Record<string, string> = {
   CHHATTISGARHI: "notes.language.chhattisgarhi",
 };
 
-export async function NoteCard({ note }: { note: NoteCardData }) {
+export async function NoteCard({ note, isLoggedIn }: { note: NoteCardData; isLoggedIn: boolean }) {
   const t = await getT();
   return (
     <Card className="flex items-start gap-3 p-4">
@@ -55,12 +56,7 @@ export async function NoteCard({ note }: { note: NoteCardData }) {
             >
               {t("notes.public.preview")}
             </a>
-            <a
-              href={`/notes/${note.id}/download`}
-              className="flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
-            >
-              <Download className="h-3.5 w-3.5" /> {t("notes.public.download")}
-            </a>
+            <NoteDownloadButton noteId={note.id} isLoggedIn={isLoggedIn} />
           </div>
         </div>
       </div>

@@ -168,5 +168,14 @@
     "privacy": "Privacy Policy",
     "copyright": "© District Administration, Surajpur. All rights reserved.",
     "feedback": "Feedback & Suggestions"
+  },
+  "gate": {
+    "signIn": "Sign in as student",
+    "signUp": "Create a free account",
+    "dismiss": "Maybe later",
+    "lectureTitle": "Your 5 free minutes are up",
+    "lectureMessage": "Sign in as a student — or create a free account — to keep watching. It's free, and your progress and watch history get saved.",
+    "notesTitle": "Sign in to download",
+    "notesMessage": "Create a free student account or sign in to download notes. Browsing stays free."
   }
 }

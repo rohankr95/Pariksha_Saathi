@@ -8,6 +8,7 @@ import { AdminPagination } from "@/components/admin/pagination";
 import { NOTE_TAGS } from "@/lib/note-tags";
 import { formatFileSize } from "@/lib/format";
 import { getT } from "@/lib/i18n/server";
+import { auth } from "@/lib/auth";
 import type { ClassLevel, Language } from "@prisma/client";
 
 export const metadata = { title: "नोट्स | परीक्षा साथी" };
@@ -19,6 +20,8 @@ export default async function NotesPage({
 }) {
   const sp = await searchParams;
   const t = await getT();
+  const session = await auth();
+  const isLoggedIn = !!session?.user;
   const filters = {
     classLevel: sp.classLevel as ClassLevel | undefined,
     subjectId: sp.subjectId,
@@ -84,7 +87,7 @@ export default async function NotesPage({
         <>
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((note) => (
-              <NoteCard key={note.id} note={note} />
+              <NoteCard key={note.id} note={note} isLoggedIn={isLoggedIn} />
             ))}
           </div>
           <AdminPagination page={page} totalPages={totalPages} basePath="/notes" searchParams={sp} />
