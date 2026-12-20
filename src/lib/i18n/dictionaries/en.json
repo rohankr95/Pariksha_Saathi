@@ -123,7 +123,26 @@
     "invalidCredentials": "Incorrect email or password",
     "identifier": "Email or mobile number",
     "emailOptional": "Email (optional)",
-    "mobileRegisterHint": "You'll use this number to log in."
+    "mobileRegisterHint": "You'll use this number to log in.",
+    "forgotLink": "Forgot password?",
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Forgot your password? Verify your details and set a new one — no email or OTP needed.",
+      "verifyHint": "To confirm it's you, enter the details exactly as you gave them when you registered.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "submit": "Reset password",
+      "submitting": "Resetting...",
+      "success": "Your password has been reset. You can now log in with your new password.",
+      "backToLogin": "Back to login",
+      "errors": {
+        "invalid": "Please fill in all fields correctly.",
+        "weak": "New password must be at least 6 characters.",
+        "mismatch": "New password and confirmation don't match.",
+        "noMatch": "These details don't match any account. Please check them, or ask your teacher to reset your password.",
+        "tooMany": "Too many attempts. Please try again after some time."
+      }
+    }
   },
   "common": {
     "notice": "Notice",

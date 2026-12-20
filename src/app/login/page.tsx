@@ -77,7 +77,12 @@ export default function LoginPage() {
             {loading ? t("common.loading") : t("auth.loginCta")}
           </Button>
         </form>
-        <p className="mt-5 text-center text-sm text-muted-foreground">
+        <p className="mt-4 text-center text-sm">
+          <Link href="/forgot-password" className="font-medium text-primary hover:underline">
+            {t("auth.forgotLink")}
+          </Link>
+        </p>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
           {t("auth.noAccount")}{" "}
           <Link href="/register" className="font-medium text-primary hover:underline">
             {t("auth.registerCta")}
