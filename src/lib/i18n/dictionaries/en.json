@@ -175,7 +175,7 @@
     "dismiss": "Maybe later",
     "lectureTitle": "Your 5 free minutes are up",
     "lectureMessage": "Sign in as a student — or create a free account — to keep watching. It's free, and your progress and watch history get saved.",
-    "notesTitle": "Sign in to download",
-    "notesMessage": "Create a free student account or sign in to download notes. Browsing stays free."
+    "notesTitle": "Sign in to open notes",
+    "notesMessage": "Create a free student account or sign in to preview and download notes. Browsing the list stays free."
   }
 }

@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatFileSize } from "@/lib/format";
 import { getT } from "@/lib/i18n/server";
-import { NoteDownloadButton } from "@/components/notes/note-download-button";
+import { NoteActions } from "@/components/notes/note-actions";
 
 type NoteCardData = {
   id: string;
@@ -47,17 +47,7 @@ export async function NoteCard({ note, isLoggedIn }: { note: NoteCardData; isLog
           <span className="text-xs text-muted-foreground">
             {formatFileSize(note.fileSizeBytes)} · {t("notes.public.downloadsCount", { count: note.downloads })}
           </span>
-          <div className="flex items-center gap-3">
-            <a
-              href={note.fileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-medium text-primary hover:underline"
-            >
-              {t("notes.public.preview")}
-            </a>
-            <NoteDownloadButton noteId={note.id} isLoggedIn={isLoggedIn} />
-          </div>
+          <NoteActions noteId={note.id} fileUrl={note.fileUrl} isLoggedIn={isLoggedIn} />
         </div>
       </div>
     </Card>
