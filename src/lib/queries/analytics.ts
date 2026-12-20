@@ -16,6 +16,7 @@ export const ACTIVITY_CTE = `
     UNION ALL SELECT "studentId", "createdAt" FROM "ClassRequest"
     UNION ALL SELECT substring("visitorKey" from 3) AS "userId", "updatedAt" AS ts
       FROM "SiteVisit" WHERE "role" = 'STUDENT' AND "visitorKey" LIKE 'u:%'
+    UNION ALL SELECT "studentId" AS "userId", "date" AS ts FROM "ClassroomEngagement"
   )
 `;
 

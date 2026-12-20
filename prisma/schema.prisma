@@ -765,3 +765,24 @@ model AnonLectureWatch {
   @@unique([lectureId, visitorKey])
   @@index([lectureId])
 }
+
+// Offline / classroom engagement: when a teacher uses Pariksha Saathi with a
+// class on a shared device or projector, one login hides many real learners.
+// Staff log who attended, one row per student per session (grouped by batchId),
+// and those students count as "active" via the analytics activity CTE — so the
+// utilization numbers reflect real classroom use, not just individual logins.
+model ClassroomEngagement {
+  id         String     @id @default(cuid())
+  batchId    String // groups the students logged in one submission
+  studentId  String
+  teacherId  String // the teacher/admin who recorded it
+  classLevel ClassLevel
+  block      String?
+  date       DateTime // the day the class actually happened (stored at IST noon)
+  note       String?
+  createdAt  DateTime   @default(now())
+
+  @@index([studentId])
+  @@index([date])
+  @@index([batchId])
+}

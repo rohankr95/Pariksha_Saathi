@@ -277,5 +277,48 @@
   },
   "openMenu": "Open menu",
   "showSidebar": "Show sidebar",
-  "hideSidebar": "Hide sidebar"
+  "hideSidebar": "Hide sidebar",
+  "classroomLog": {
+    "title": "Classroom Log",
+    "subtitle": "Record when you used Pariksha Saathi with a class in person — on a projector or shared device.",
+    "help": "When a lecture is shown to a whole class on one screen, only one login is recorded. Log who attended here and those students correctly count as active in the Utilization Report.",
+    "rosterCount": "{count} students in this class",
+    "filter": {
+      "class": "Class",
+      "block": "Block",
+      "allBlocks": "All blocks",
+      "loadRoster": "Load roster",
+      "pickClass": "Select class"
+    },
+    "form": {
+      "date": "Date of class",
+      "note": "Note (optional)",
+      "notePlaceholder": "e.g. Showed lecture: Light — Reflection",
+      "search": "Search by name or school",
+      "selectAll": "Select all",
+      "clear": "Clear",
+      "selected": "{count} selected",
+      "submit": "Log {count} students as active",
+      "saving": "Saving...",
+      "success": "Logged {count} students as active for that day.",
+      "logAnother": "Log another class",
+      "emptyRoster": "No students found for this class and block."
+    },
+    "recent": {
+      "heading": "Recently logged classes",
+      "colDate": "Date",
+      "colClass": "Class",
+      "colBlock": "Block",
+      "colStudents": "Students",
+      "colNote": "Note",
+      "colBy": "Logged by",
+      "empty": "No classroom sessions logged yet."
+    },
+    "errors": {
+      "invalid": "Invalid information.",
+      "futureDate": "The date can't be in the future.",
+      "oldDate": "The date is too old (only the last 90 days can be logged).",
+      "noStudents": "Select at least one student from this class."
+    }
+  }
 }

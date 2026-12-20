@@ -21,6 +21,7 @@ import {
   UsersRound,
   ShieldCheck,
   MessageSquare,
+  ClipboardCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -57,4 +58,5 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { slug: "feedback", href: "/admin/feedback", titleHi: "प्रतिक्रिया", titleEn: "Feedback", icon: MessageSquare, phase: "Phase 8", roles: ["SUPER_ADMIN"] },
   { slug: "toppers", href: "/admin/toppers", titleHi: "बोर्ड टॉपर्स", titleEn: "Board Toppers", icon: GraduationCap, phase: "Phase 6", roles: ["TEACHER", "SUPER_ADMIN"] },
   { slug: "analytics", href: "/admin/analytics", titleHi: "उपयोग रिपोर्ट", titleEn: "Utilization Report", icon: BarChart3, phase: "Phase 7", roles: ["TEACHER", "SUPER_ADMIN"] },
+  { slug: "classroom-log", href: "/admin/classroom-log", titleHi: "कक्षा उपयोग लॉग", titleEn: "Classroom Log", icon: ClipboardCheck, phase: "Phase 8", roles: ["TEACHER", "SUPER_ADMIN"] },
 ];
