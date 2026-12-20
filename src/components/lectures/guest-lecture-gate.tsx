@@ -7,7 +7,7 @@ import { useLocale } from "@/lib/i18n/locale-provider";
 
 // Free preview for not-logged-in viewers, counted across lectures in this
 // browser so a reload or a new lecture doesn't reset it.
-const FREE_SECONDS = 5 * 60;
+const FREE_SECONDS = 1 * 60;
 const STORAGE_KEY = "ps_guest_lec_seconds";
 
 function readSeconds(): number {
