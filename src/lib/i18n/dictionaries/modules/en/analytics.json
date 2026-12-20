@@ -151,5 +151,7 @@
   "guestWatchHours": "Guest watch hours",
   "guestWatchHoursSub": "In-app playback by visitors who are not logged in",
   "guestViewers": "Guest viewers",
-  "guestViewersSub": "Distinct not-logged-in visitors who watched a lecture"
+  "guestViewersSub": "Distinct not-logged-in visitors who watched a lecture",
+  "colActive7d": "Active in 7d",
+  "colActive7dShare": "% active (7d)"
 }

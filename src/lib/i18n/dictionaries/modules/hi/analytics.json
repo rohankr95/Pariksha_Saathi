@@ -151,5 +151,7 @@
   "guestWatchHours": "अतिथि देखने के घंटे",
   "guestWatchHoursSub": "बिना लॉगिन विज़िटर द्वारा ऐप में देखा गया",
   "guestViewers": "अतिथि दर्शक",
-  "guestViewersSub": "व्याख्यान देखने वाले अलग-अलग बिना लॉगिन विज़िटर"
+  "guestViewersSub": "व्याख्यान देखने वाले अलग-अलग बिना लॉगिन विज़िटर",
+  "colActive7d": "7 दिन में सक्रिय",
+  "colActive7dShare": "% सक्रिय (7 दिन)"
 }
