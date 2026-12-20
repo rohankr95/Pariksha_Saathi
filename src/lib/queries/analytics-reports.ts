@@ -21,7 +21,6 @@ export type BlockClassRow = {
   block: BlockValue | null;
   byClass: ClassCounts;
   total: number;
-  active7d: number;
   active30d: number;
   neverActive: number;
 };
@@ -36,19 +35,16 @@ const emptyClassCounts = (): ClassCounts => ({ CLASS_9: 0, CLASS_10: 0, CLASS_11
  */
 export async function getBlockClassReport(): Promise<{ rows: BlockClassRow[]; totals: BlockClassRow }> {
   const raw = await prisma.$queryRawUnsafe<
-    { block: string | null; cl: string | null; total: bigint; active7: bigint; active: bigint; never: bigint }[]
+    { block: string | null; cl: string | null; total: bigint; active: bigint; never: bigint }[]
   >(`
     ${ACTIVITY_CTE},
-    recent7 AS (SELECT DISTINCT "userId" FROM activity WHERE ts >= ${UTC_NOW} - interval '7 days'),
     recent AS (SELECT DISTINCT "userId" FROM activity WHERE ts >= ${UTC_NOW} - interval '30 days'),
     ever AS (SELECT DISTINCT "userId" FROM activity)
     SELECT u."block" AS block, u."classLevel"::text AS cl,
            COUNT(*) AS total,
-           COUNT(recent7."userId") AS active7,
            COUNT(recent."userId") AS active,
            COUNT(*) - COUNT(ever."userId") AS never
     FROM "User" u
-    LEFT JOIN recent7 ON recent7."userId" = u.id
     LEFT JOIN recent ON recent."userId" = u.id
     LEFT JOIN ever ON ever."userId" = u.id
     WHERE u.role = 'STUDENT'::"Role"
@@ -59,7 +55,6 @@ export async function getBlockClassReport(): Promise<{ rows: BlockClassRow[]; to
     block,
     byClass: emptyClassCounts(),
     total: 0,
-    active7d: 0,
     active30d: 0,
     neverActive: 0,
   });
@@ -72,7 +67,6 @@ export async function getBlockClassReport(): Promise<{ rows: BlockClassRow[]; to
     for (const target of [row, totals]) {
       if (r.cl && (CLASS_LEVELS as string[]).includes(r.cl)) target.byClass[r.cl as ClassLevel] += n(r.total);
       target.total += n(r.total);
-      target.active7d += n(r.active7);
       target.active30d += n(r.active);
       target.neverActive += n(r.never);
     }

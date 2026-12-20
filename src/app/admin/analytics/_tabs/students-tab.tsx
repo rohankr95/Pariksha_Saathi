@@ -60,8 +60,6 @@ export async function StudentsTab({ t, locale, isAdmin }: { t: T; locale: "hi" |
               t("analytics.classLabel.CLASS_11"),
               t("analytics.classLabel.CLASS_12"),
               t("analytics.total"),
-              t("analytics.colActive7d"),
-              t("analytics.colActive7dShare"),
               t("analytics.colActive30d"),
               t("analytics.colActiveShare"),
               t("analytics.colNeverActive"),
@@ -75,8 +73,6 @@ export async function StudentsTab({ t, locale, isAdmin }: { t: T; locale: "hi" |
                 <Td num className="text-muted-foreground">{r.byClass.CLASS_11}</Td>
                 <Td num className="font-semibold">{r.byClass.CLASS_12}</Td>
                 <Td num>{r.total}</Td>
-                <Td num className="font-semibold">{r.active7d}</Td>
-                <Td num>{pct(r.active7d, r.total)}</Td>
                 <Td num>{r.active30d}</Td>
                 <Td num>{pct(r.active30d, r.total)}</Td>
                 <Td num className="text-muted-foreground">{r.neverActive}</Td>
@@ -89,8 +85,6 @@ export async function StudentsTab({ t, locale, isAdmin }: { t: T; locale: "hi" |
               <Td num>{totals.byClass.CLASS_11}</Td>
               <Td num>{totals.byClass.CLASS_12}</Td>
               <Td num>{totals.total}</Td>
-              <Td num>{totals.active7d}</Td>
-              <Td num>{pct(totals.active7d, totals.total)}</Td>
               <Td num>{totals.active30d}</Td>
               <Td num>{pct(totals.active30d, totals.total)}</Td>
               <Td num>{totals.neverActive}</Td>
