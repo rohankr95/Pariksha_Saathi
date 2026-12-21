@@ -3,14 +3,13 @@ import Link from "next/link";
 import { ExternalLink, Clock, Eye, User, PlayCircle } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getLectureById, getRelatedLectures, getWatchedLectureIds } from "@/lib/queries/lectures";
-import { youtubeNoCookieEmbedUrl, youtubeWatchUrl } from "@/lib/youtube";
+import { extractYoutubeId, youtubeWatchUrl } from "@/lib/youtube";
 import { Badge } from "@/components/ui/badge";
 import { LectureCard } from "@/components/lectures/lecture-card";
 import { WatchedToggle } from "@/components/lectures/watched-toggle";
 import { ReportBrokenLinkButton } from "@/components/lectures/report-broken-link-button";
 import { ViewTracker } from "@/components/lectures/view-tracker";
-import { WatchTimeTracker } from "@/components/lectures/watch-time-tracker";
-import { GuestLectureGate } from "@/components/lectures/guest-lecture-gate";
+import { LecturePlayer } from "@/components/lectures/lecture-player";
 import { getT } from "@/lib/i18n/server";
 
 export default async function LectureDetailPage({
@@ -28,45 +27,25 @@ export default async function LectureDetailPage({
     session?.user ? getWatchedLectureIds(session.user.id) : Promise.resolve(new Set<string>()),
   ]);
 
-  const embedUrl = youtubeNoCookieEmbedUrl(lecture.youtubeUrl);
+  const videoId = extractYoutubeId(lecture.youtubeUrl);
+  const playerRole: "STUDENT" | "GUEST" | "OTHER" = !session?.user
+    ? "GUEST"
+    : session.user.role === "STUDENT"
+      ? "STUDENT"
+      : "OTHER";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <ViewTracker lectureId={lecture.id} />
-      {embedUrl && session?.user?.role === "STUDENT" && (
-        <WatchTimeTracker lectureId={lecture.id} iframeId={`lecture-player-${lecture.id}`} />
-      )}
-      {embedUrl && !session?.user && <GuestLectureGate iframeId={`lecture-player-${lecture.id}`} />}
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
-          <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] bg-black shadow-[var(--shadow-card)]">
-            {embedUrl ? (
-              <>
-                <iframe
-                  id={`lecture-player-${lecture.id}`}
-                  src={embedUrl}
-                  title={lecture.title}
-                  className="h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                />
-                {/* Transparent shield over the top strip of the player. YouTube
-                    renders the clickable video title and the "Watch on YouTube"
-                    button there on hover/pause; absorbing clicks here keeps
-                    students from opening the video on YouTube. The playback
-                    controls sit at the bottom and stay fully usable. */}
-                <div
-                  className="absolute inset-x-0 top-0 z-10 h-14 cursor-default"
-                  aria-hidden="true"
-                />
-              </>
-            ) : (
-              <div className="flex h-full items-center justify-center text-white/70">
-                {t("lectures.public.detail.videoUnavailable")}
-              </div>
-            )}
-          </div>
+          {videoId ? (
+            <LecturePlayer videoId={videoId} lectureId={lecture.id} role={playerRole} />
+          ) : (
+            <div className="flex aspect-video items-center justify-center rounded-[var(--radius-lg)] bg-black text-white/70 shadow-[var(--shadow-card)]">
+              {t("lectures.public.detail.videoUnavailable")}
+            </div>
+          )}
 
           {session?.user?.role === "STUDENT" && (
             <p className="mt-3 flex items-center gap-1.5 rounded-[var(--radius-md)] bg-primary/10 px-3 py-2 text-sm font-medium text-primary">

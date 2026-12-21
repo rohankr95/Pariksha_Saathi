@@ -68,5 +68,13 @@
       "save": "Save Changes",
       "add": "Add Lecture"
     }
+  },
+  "player": {
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "loading": "Loading video…"
   }
 }
