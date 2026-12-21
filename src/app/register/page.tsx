@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Emblem } from "@/components/layout/emblem";
@@ -9,6 +9,7 @@ import { Input, Label } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Card } from "@/components/ui/card";
 import { BlockSelect } from "@/components/account/block-select";
+import { SchoolSelect } from "@/components/account/school-select";
 import { useLocale } from "@/lib/i18n/locale-provider";
 import { registerStudent, type RegisterState } from "./actions";
 
@@ -18,6 +19,7 @@ export default function RegisterPage() {
   const { t } = useLocale();
   const router = useRouter();
   const [state, formAction, pending] = useActionState(registerStudent, initialState);
+  const [block, setBlock] = useState("");
 
   useEffect(() => {
     if (state.success) router.push("/login?registered=1");
@@ -60,12 +62,12 @@ export default function RegisterPage() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="block">{t("auth.block")}</Label>
-              <BlockSelect required />
+              <BlockSelect required value={block} onChange={setBlock} />
             </div>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="school">{t("auth.school")}</Label>
-            <Input id="school" name="school" required />
+            <SchoolSelect block={block} required />
           </div>
 
           {state.error && (

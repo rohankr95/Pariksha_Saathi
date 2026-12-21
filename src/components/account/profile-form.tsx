@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Input, Label } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { BlockSelect } from "@/components/account/block-select";
+import { SchoolSelect } from "@/components/account/school-select";
 import { useLocale } from "@/lib/i18n/locale-provider";
 import { updateProfile, type UpdateProfileState } from "@/app/account/actions";
 
@@ -27,6 +28,7 @@ export function ProfileForm({ initial }: { initial: ProfileFormData }) {
   const [state, formAction, pending] = useActionState(updateProfile, initialState);
   const { t } = useLocale();
   const v: ProfileFormData = state.values ? { ...initial, ...state.values } : initial;
+  const [block, setBlock] = useState(v.block ?? "");
 
   return (
     <form action={formAction} className="space-y-6">
@@ -74,12 +76,12 @@ export function ProfileForm({ initial }: { initial: ProfileFormData }) {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="block">{t("account.profile.block")}</Label>
-              <BlockSelect key={v.block ?? ""} defaultValue={v.block} required />
+              <BlockSelect required value={block} onChange={setBlock} />
             </div>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="school">{t("account.profile.school")}</Label>
-            <Input id="school" name="school" defaultValue={v.school ?? ""} required minLength={2} maxLength={150} />
+            <SchoolSelect block={block} defaultValue={v.school} required />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="displayName">{t("account.profile.displayName")}</Label>

@@ -142,7 +142,11 @@
         "noMatch": "These details don't match any account. Please check them, or ask your teacher to reset your password.",
         "tooMany": "Too many attempts. Please try again after some time."
       }
-    }
+    },
+    "schoolPlaceholder": "Select your school",
+    "schoolSelectBlockFirst": "Select your block first",
+    "schoolOther": "My school is not listed →",
+    "schoolOtherPlaceholder": "Type your school name"
   },
   "common": {
     "notice": "Notice",
