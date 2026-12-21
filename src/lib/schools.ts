@@ -115,6 +115,23 @@ export const SCHOOLS: School[] = [
   { block: "प्रतापपुर", hi: SAGES("प्रतापपुर"), en: "SAGES Pratappur" },
   { block: "प्रतापपुर", hi: SAGES_HI("जरही"), en: "SAGES (Hindi) Jarhi" },
 
+  // ── ओड़गी / Odgi ─────────────────────────────────────────────────────
+  { block: "ओड़गी", hi: PMSHRI("ओडगी"), en: "PM SHRI SAGES Odgi" },
+  { block: "ओड़गी", hi: HSS("चेंद्रा"), en: "Govt. HSS Chendra" },
+  { block: "ओड़गी", hi: SAGES("चेंद्रा"), en: "SAGES Chendra" },
+  { block: "ओड़गी", hi: HSS("धरसेडी"), en: "Govt. HSS Dharsedi" },
+  { block: "ओड़गी", hi: HSS("दवना"), en: "Govt. HSS Davna" },
+  { block: "ओड़गी", hi: BOYS("बिहारपुर"), en: "Govt. Boys HSS Biharpur" },
+  { block: "ओड़गी", hi: SAGES("बिहारपुर"), en: "SAGES Biharpur" },
+  { block: "ओड़गी", hi: HSS("लांजित"), en: "Govt. HSS Lanjit" },
+  { block: "ओड़गी", hi: HSS("मोहरसोप"), en: "Govt. HSS Moharsop" },
+  { block: "ओड़गी", hi: HSS("खोंड"), en: "Govt. HSS Khond" },
+  { block: "ओड़गी", hi: HIGH("धूर"), en: "Govt. High School Dhoor" },
+  { block: "ओड़गी", hi: HIGH("ठाढपाथर"), en: "Govt. High School Tharpathar" },
+  { block: "ओड़गी", hi: HIGH("रैसरा"), en: "Govt. High School Raisra" },
+  { block: "ओड़गी", hi: HIGH("महुली"), en: "Govt. High School Mahuli" },
+  { block: "ओड़गी", hi: HIGH("छतरंग"), en: "Govt. High School Chhatrang" },
+
   // ── प्रेमनगर / Premnagar ─────────────────────────────────────────────
   { block: "प्रेमनगर", hi: BOYS("प्रेमनगर"), en: "Govt. Boys HSS Premnagar" },
   { block: "प्रेमनगर", hi: GIRLS("प्रेमनगर"), en: "Govt. Girls HSS Premnagar" },
