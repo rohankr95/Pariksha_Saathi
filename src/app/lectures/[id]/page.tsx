@@ -39,17 +39,28 @@ export default async function LectureDetailPage({
       {embedUrl && !session?.user && <GuestLectureGate iframeId={`lecture-player-${lecture.id}`} />}
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
-          <div className="aspect-video overflow-hidden rounded-[var(--radius-lg)] bg-black shadow-[var(--shadow-card)]">
+          <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] bg-black shadow-[var(--shadow-card)]">
             {embedUrl ? (
-              <iframe
-                id={`lecture-player-${lecture.id}`}
-                src={embedUrl}
-                title={lecture.title}
-                className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
+              <>
+                <iframe
+                  id={`lecture-player-${lecture.id}`}
+                  src={embedUrl}
+                  title={lecture.title}
+                  className="h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                />
+                {/* Transparent shield over the top strip of the player. YouTube
+                    renders the clickable video title and the "Watch on YouTube"
+                    button there on hover/pause; absorbing clicks here keeps
+                    students from opening the video on YouTube. The playback
+                    controls sit at the bottom and stay fully usable. */}
+                <div
+                  className="absolute inset-x-0 top-0 z-10 h-14 cursor-default"
+                  aria-hidden="true"
+                />
+              </>
             ) : (
               <div className="flex h-full items-center justify-center text-white/70">
                 {t("lectures.public.detail.videoUnavailable")}
@@ -66,15 +77,22 @@ export default async function LectureDetailPage({
 
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <ReportBrokenLinkButton lectureId={lecture.id} />
-            <span aria-hidden="true">·</span>
-            <a
-              href={youtubeWatchUrl(lecture.youtubeUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-foreground hover:underline"
-            >
-              <ExternalLink className="h-3.5 w-3.5" /> {t("lectures.public.detail.openOnYoutube")}
-            </a>
+            {/* The "Open on YouTube" link is kept only for staff (admins/teachers)
+                so they can manage the source. Students and guests watch inside
+                the portal; the link is hidden from them on purpose. */}
+            {session?.user && session.user.role !== "STUDENT" && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={youtubeWatchUrl(lecture.youtubeUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-foreground hover:underline"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> {t("lectures.public.detail.openOnYoutube")}
+                </a>
+              </>
+            )}
           </div>
 
           <h1 className="mt-4 font-sans text-2xl font-bold text-foreground">{lecture.title}</h1>
